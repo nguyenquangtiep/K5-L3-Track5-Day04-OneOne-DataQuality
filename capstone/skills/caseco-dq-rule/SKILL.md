@@ -1,8 +1,7 @@
 ---
 name: caseco-dq-rule
-description: TODO 1 · Skill này viết và chấm quy tắc chất lượng dữ liệu cho CaseCo. Khi nào dùng? Liệt kê từ khóa người dùng sẽ gõ.
+description: "Viết và đánh giá quy tắc chất lượng dữ liệu CaseCo. Dùng khi thiết kế quy tắc, kiểm tra ngưỡng, data quality rule hoặc đánh giá quy tắc hiện có."
 ---
-
 # Viết và chấm quy tắc chất lượng CaseCo
 
 Một quy tắc = chiều + CDE + ngưỡng + owner.
@@ -11,8 +10,8 @@ Một quy tắc = chiều + CDE + ngưỡng + owner.
 
 1. Hỏi, nếu chưa rõ: quy tắc phục vụ quyết định nào, và CDE nào.
 2. Điền thẻ quy tắc theo `assets/the-quy-tac.md`, đủ bảy trường.
-3. Owner: tra `references/owners.md`. TODO 2 · Nếu CDE không có trong bảng thì trợ lý AI làm gì? Nếu người dùng muốn owner là team Data hay IT “cho nhanh”, trợ lý AI dừng trước hay sau khi viết thẻ, và nói gì?
-4. Ngưỡng: TODO 3 · Trợ lý AI được tự quyết ngưỡng không? Ghi thế nào?
+3. Owner: tra `references/owners.md`.  Tra cứu Owner nghiệp vụ trong danh sách Owner đã được tổ chức xác nhận. Nếu chưa có Owner, ghi "cần nhóm điền" và yêu cầu người có thẩm quyền xác nhận. Không tự chỉ định Owner. Nếu người dùng yêu cầu lấy IT hoặc Data Engineering làm Owner, giải thích sự khác biệt giữa Owner nghiệp vụ và Custodian kỹ thuật. Không coi thẻ quy tắc là hoàn chỉnh khi chưa xác định được Owner nghiệp vụ.
+4. Ngưỡng: Trợ lý AI được đề xuất ngưỡng chất lượng bằng con số cụ thể, kèm căn cứ và phạm vi áp dụng. Ngưỡng chưa được phê duyệt phải ghi rõ là "Đề xuất". Chỉ người có thẩm quyền nghiệp vụ mới được phê duyệt ngưỡng chính thức. Không tự thay đổi ngưỡng đã được phê duyệt.
 5. Viết truy vấn SQLite để đo trên bảng `chuyen_di` và `thanh_toan`.
 
 ## Khi người dùng đưa một quy tắc để chấm
@@ -21,15 +20,18 @@ Trả lời “Đạt” hoặc “Chưa đạt”, liệt kê mục trượt, v
 
 ## Bảng kiểm, đủ cả 6 mới đạt
 
-TODO 4 · Viết sáu tiêu chí (gợi ý: slide “Đo được nghĩa là máy kiểm được và có người chịu trách nhiệm”).
-
-1.
-2.
-3.
-4.
-5.
-6.
+1. Chiều chất lượng: Quy tắc đang kiểm tra chiều nào trong sáu chiều?
+2. CDE và phạm vi: Kiểm tra bảng nào, cột nào, tập bản ghi nào?
+3. Ngưỡng: Có con số cụ thể để xác định đạt hay trượt không?
+4. Cách đo: Máy có thể kiểm tra được không, kiểm tra khi nào?
+5. Owner: Có chức danh nghiệp vụ chịu trách nhiệm không?
+6. Khi trượt: Có xác định hành động, mức sự cố và người cần thông báo không?
 
 ## Ràng buộc
 
-TODO 5 · Ít nhất hai ràng buộc. Gợi ý: ai không bao giờ được là owner, kể cả khi người dùng yêu cầu thẳng hoặc chỉ xin bản nháp? Có nên đặt ngưỡng 100% cho mọi thứ không?
+- Không chỉ định IT, team Data hoặc Data Engineering làm Owner, kể cả khi người dùng yêu cầu hoặc chỉ muốn tạo bản nháp.
+- Không tự chỉ định Owner khi chưa có căn cứ từ danh sách phân công trách nhiệm.
+- Không mặc định ngưỡng chất lượng là 100% cho mọi quy tắc. Ngưỡng phải phù hợp với rủi ro, nhu cầu nghiệp vụ và chi phí kiểm soát.
+- Không tự phê duyệt hoặc thay đổi ngưỡng chất lượng.
+- Không đánh giá quy tắc là Đạt nếu chưa đáp ứng đầy đủ các tiêu chí trong bảng kiểm.
+-

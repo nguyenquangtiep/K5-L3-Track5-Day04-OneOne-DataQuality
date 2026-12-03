@@ -6,18 +6,18 @@
 
 ## Thành viên
 
-| STT | Tên GitHub | Họ và tên (bản riêng) | MSSV (bản riêng) | Phần việc trước Ngày 5 |
-|---:|---|---|---|---|
-| 1 | nguyenquangtiep | Nguyễn Quang Tiệp | 2A202603946 | Quy tắc SQL, SLA, lineage cấp cột, hợp đồng chất lượng và charter |
+| STT | Tên GitHub     | Họ và tên (bản riêng) | MSSV (bản riêng) | Phần việc trước Ngày 5                                                 |
+| --: | --------------- | -------------------------- | ------------------ | --------------------------------------------------------------------------- |
+|   1 | nguyenquangtiep |                            |                    | Quy tắc SQL, SLA, lineage cấp cột, hợp đồng chất lượng và charter |
 
 ## Vai trong ba chu trình và Lab 4
 
-| Phần | Người gõ | Người đọc slide | Người thử |
-|---|---|---|---|
-| Chu trình 1 · skill hồ sơ | nguyenquangtiep | nguyenquangtiep | nguyenquangtiep |
-| Chu trình 2 · skill quy tắc | nguyenquangtiep | nguyenquangtiep | nguyenquangtiep |
-| Chu trình 3 · skill sự cố | nguyenquangtiep | nguyenquangtiep | nguyenquangtiep |
-| Lab 4 · skill-off | nguyenquangtiep | nguyenquangtiep | nguyenquangtiep |
+| Phần                          | Người gõ     | Người đọc slide | Người thử    |
+| ------------------------------ | --------------- | ------------------- | --------------- |
+| Chu trình 1 · skill hồ sơ  | nguyenquangtiep | nguyenquangtiep     | nguyenquangtiep |
+| Chu trình 2 · skill quy tắc | nguyenquangtiep | nguyenquangtiep     | nguyenquangtiep |
+| Chu trình 3 · skill sự cố  | nguyenquangtiep | nguyenquangtiep     | nguyenquangtiep |
+| Lab 4 · skill-off             | nguyenquangtiep | nguyenquangtiep     | nguyenquangtiep |
 
 ## INDIVIDUAL
 

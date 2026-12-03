@@ -9,7 +9,7 @@ Mục tiêu: chỉ ra từng lỗi, ở dòng nào, thuộc chiều nào, với 
 ## Các bước
 
 1. Xác định bảng: chuyến đi, thanh toán hay tài xế.
-2. Kiểm tra từng dòng theo sáu câu hỏi bên dưới. Nếu có file CSV, chạy `python3 scripts/profile.py <chuyen_di.csv> --thanh-toan <thanh_toan.csv> --ngay-trich "2026-11-30 06:00"`, đừng đếm bằng mắt.
+2. Kiểm tra từng dòng theo sáu câu hỏi bên dưới. Nếu có file CSV, chạy `python3 scripts/profile.py <chuyen_di.csv> --thanh-toan <thanh_toan.csv> --ngay-trich "2026-11-30 06:00"`, đừng đếm bằng mắt. Kiểm tra sự tồn tại của các cột cần thiết trước khi đo.
 3. Trình bày theo mẫu đầu ra.
 
 ## Sáu câu hỏi, một cho mỗi chiều
@@ -39,7 +39,7 @@ Khi nào là “lỗi chắc chắn”, khi nào chỉ là “nghi vấn cần n
 
 ## Mẫu đầu ra
 
- Owner đọc kết quả thế nào là tiện nhất? Gợi ý: một câu tóm tắt, bảng theo chiều, bảng chi tiết `Dòng | Chiều | Cột | Bằng chứng`.
+ Owner đọc kết quả thế nào là tiện nhất? Gợi ý: một câu tóm tắt, bảng theo chiều, bảng chi tiết `Dòng | Chiều | Cột | Bằng chứng`. Nếu thiếu dữ kiện, ghi "Không đánh giá được" thay vì 0 lỗi.
 
 ### 1. Tóm tắt
 
@@ -72,6 +72,8 @@ Khi nào là “lỗi chắc chắn”, khi nào chỉ là “nghi vấn cần n
 - Mỗi kết luận phải có bằng chứng cụ thể.
 - Tách riêng lỗi chắc chắn và nghi vấn.
 - Không tự sửa dữ liệu.
+- Phân biệt không đánh giá được với không phát hiện lỗi. 
+- Giữ nguyên đầu ra gốc của script và tách riêng phân tích bổ sung.
 
 ## Không làm
 
@@ -81,3 +83,5 @@ Khi nào là “lỗi chắc chắn”, khi nào chỉ là “nghi vấn cần n
 - Không kết luận nghi vấn là lỗi khi chưa đủ bằng chứng.
 - Không tự đặt quy định hoặc ngưỡng chất lượng chưa được phê duyệt.
 - Khi được yêu cầu làm sạch dữ liệu, chỉ báo cáo lỗi, giải thích giới hạn quyền hạn và chuyển đề xuất xử lý cho người có thẩm quyền.
+- Không kết luận bản ghi sạch khi chưa kiểm tra đầy đủ các điều kiện cần thiết.
+- Giữ nguyên kết quả gốc của script, tách riêng phân tích bổ sung của AI.

@@ -1,6 +1,6 @@
 ---
 name: caseco-dq-rule
-description: "Viết và đánh giá quy tắc chất lượng dữ liệu CaseCo. Dùng khi thiết kế quy tắc, kiểm tra ngưỡng, data quality rule hoặc đánh giá quy tắc hiện có."
+description: "Viết và đánh giá quy tắc chất lượng dữ liệu CaseCo. Dùng khi thiết kế quy tắc, kiểm tra ngưỡng, phân công hoặc thay đổi Owner, Steward, Custodian."
 ---
 # Viết và chấm quy tắc chất lượng CaseCo
 

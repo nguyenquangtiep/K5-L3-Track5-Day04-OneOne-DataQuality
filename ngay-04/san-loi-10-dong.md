@@ -18,5 +18,5 @@
 | 9     | CX1009  | Nghi vấn          | Chính xác      | thời gian kết thúc sau 1 tháng của thời gian đặt nhưng ghi nhận lại là trước 1 tháng của thời gian kết thúc | Data Science         |
 | 10    | CX1010  | Lỗi               | Hợp lệ         | `gia_cuoc_vnd = -45000`, vi phạm quy định giá cước không âm                                                          | Tài chính          |
 
-**Cặp chấm chéo là:** …
-**Một dòng hai cặp ghi khác nhau, và nhóm chốt thế nào:** …
+**Cặp chấm chéo là:** Chưa thực hiện chấm chéo do làm bài cá nhân.
+**Một dòng hai cặp ghi khác nhau, và nhóm chốt thế nào:** Chưa thực hiện chấm chéo do làm bài cá nhân, nên không có dòng nào để đối chiếu.

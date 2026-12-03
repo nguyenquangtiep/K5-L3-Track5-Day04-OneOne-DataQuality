@@ -1,1 +1,13 @@
 ma_quy_tac,cde,chieu,nguong,hanh_dong,muc_do,owner,sla_khoanh_vung_gio,bao_cho
+DQ-R01,chuyen_di.gia_cuoc_vnd,Đầy đủ,0 dòng/lần trích,cach_ly,2,Giám đốc Vận hành,4,Chuyên viên Quản trị dữ liệu Vận hành; Đội Kỹ thuật Ứng dụng (IT)
+DQ-R02,chuyen_di.gia_cuoc_vnd,Hợp lệ,0 dòng/lần trích,cach_ly,2,Giám đốc Vận hành,4,Chuyên viên Quản trị dữ liệu Vận hành; Đội Kỹ thuật Ứng dụng (IT)
+DQ-R03,chuyen_di.trang_thai,Hợp lệ,0 dòng/lần trích,cach_ly,2,Giám đốc Vận hành,4,Chuyên viên Quản trị dữ liệu Vận hành; Đội Kỹ thuật Ứng dụng (IT)
+DQ-R04,chuyen_di.trang_thai,Nhất quán,≤ 7 dòng/lần trích (≈2%),canh_bao,3,Giám đốc Vận hành,24,Chuyên viên Quản trị dữ liệu Vận hành
+DQ-R05,chuyen_di.tai_xe_id,Đầy đủ,0 dòng/lần trích,cach_ly,2,Giám đốc Vận hành,4,Chuyên viên Quản trị dữ liệu Vận hành; Đội Kỹ thuật Ứng dụng (IT)
+DQ-R06,chuyen_di.tai_xe_id,Hợp lệ,0 dòng/lần trích (định dạng TX+4 số; -B không hợp lệ; giả định bài lab),canh_bao,3,Giám đốc Vận hành,24,Chuyên viên Quản trị dữ liệu Vận hành
+DQ-R07,chuyen_di.kenh,Hợp lệ,≤ 7 dòng/lần trích (≈2%),canh_bao,3,Giám đốc Vận hành,24,Chuyên viên Quản trị dữ liệu Vận hành
+DQ-R08,chuyen_di.kenh,Nhất quán,0 dòng/lần trích,canh_bao,3,Giám đốc Vận hành,24,Chuyên viên Quản trị dữ liệu Vận hành
+DQ-R09,thanh_toan.don_vi,Hợp lệ,0 dòng/lần trích,cach_ly,2,Giám đốc tài chính,4,Chuyên viên Quản trị dữ liệu Tài chính; Đội Kỹ thuật Thanh toán (IT)
+DQ-R10,thanh_toan.so_tien,Chính xác,"0 chuyến lệch/lần trích, dung sai 0 VND",chan,1,Giám đốc tài chính,1,Chuyên viên Quản trị dữ liệu Tài chính; Giám đốc Vận hành; Đội Kỹ thuật Thanh toán (IT)
+DQ-R11,chuyen_di.chuyen_id,Duy nhất,0 dòng/lần trích,chan,2,Giám đốc Vận hành,4,Chuyên viên Quản trị dữ liệu Vận hành; Đội Kỹ thuật Ứng dụng (IT)
+DQ-R12,chuyen_di.gia_cuoc_vnd,Kịp thời,≤ 14 dòng/lần trích trễ > 2 giờ (≈4%),canh_bao,2,Giám đốc Vận hành,4,Chuyên viên Quản trị dữ liệu Vận hành; Đội Kỹ thuật Ứng dụng (IT)

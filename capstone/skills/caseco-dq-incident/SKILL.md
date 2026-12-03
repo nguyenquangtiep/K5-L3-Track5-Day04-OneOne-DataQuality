@@ -6,7 +6,7 @@ description: "Ghi nhận sự cố chất lượng dữ liệu của CaseCo, ph�
 
 ## Các bước
 
-1. Gom dữ kiện người dùng đưa thành danh sách D1, D2…
+1. Gom dữ kiện người dùng đưa thành danh sách D1, D2, v.v.
 2. Viết 5 lần “vì sao”. Mỗi câu trả lời phải dẫn chiếu dữ kiện tương ứng (D1, D2, ...). Nếu không có đủ dữ kiện cho lần hỏi tiếp theo, dừng phân tích tại bước đó và ghi rõ "Chưa đủ dữ kiện". Phân biệt dữ kiện đã xác minh với giả thuyết chưa được kiểm chứng. Liệt kê thông tin còn thiếu, câu hỏi cần làm rõ và người cần hỏi. Không bịa dữ kiện, không suy diễn hoặc kết luận nguyên nhân gốc khi chưa có đủ bằng chứng.
 3. Gọi tên nhánh xương cá của nguyên nhân gốc.
 4. Điền nhật ký theo `assets/nhat-ky-mau.md`.

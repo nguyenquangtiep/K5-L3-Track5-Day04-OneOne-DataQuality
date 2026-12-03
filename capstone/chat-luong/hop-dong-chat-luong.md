@@ -7,7 +7,7 @@
 
 **Bên cung cấp:** Ứng dụng chuyến đi và hệ thống thanh toán
 **Bên sử dụng:** Data Engineering, bộ phận Kinh doanh, bộ phận Tài chính và nhóm Khoa học dữ liệu.
-**Owner hợp đồng (chức danh):** Giám đốc Dữ liệu (CDO)
+**Owner hợp đồng (chức danh):** Giám đốc Quản trị dữ liệu (CDO)
 
 | Cột                   | Kiểu   | Đơn vị hoặc định dạng | Miền giá trị hợp lệ                                                                                                   | Quy tắc (mã)         | Chiều ODCS                          |
 | ---------------------- | ------- | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ---------------------- | ------------------------------------ |
@@ -21,7 +21,7 @@
 ## Thay đổi và vi phạm
 
 **Số ngày báo trước khi đổi kiểu hoặc đơn vị:** 14
-**Khi bên cung cấp vi phạm hợp đồng, ai quyết định chặn pipeline:** Data Owner có thẩm quyền đối với CDE vi phạm quyết định việc chặn pipeline theo quy tắc và SLA đã được phê duyệt. Data Custodian chịu trách nhiệm thực thi.
+**Khi bên cung cấp vi phạm hợp đồng, ai quyết định chặn pipeline:** Giám đốc Vận hành quyết định đối với CDE thuộc miền dữ liệu chuyến đi; Giám đốc tài chính quyết định đối với CDE thuộc miền dữ liệu thanh toán. Việc chặn thực hiện theo quy tắc và SLA đã được phê duyệt. Data Custodian chịu trách nhiệm thực thi.
 **dbt contract có bắt được đổi đơn vị không:** Không. Nếu tên cột và kiểu dữ liệu không thay đổi, dbt model contract không phát hiện được sự thay đổi về ý nghĩa của đơn vị tiền. Ví dụ, 74000 VND và 74 nghìn VND đều có kiểu INTEGER. Cần sử dụng thêm DQ-R09 để kiểm tra đơn vị tiền và DQ-R10 để đối chiếu số tiền thanh toán với giá cước.
 
 > Gợi ý cho câu cuối: dbt model contract kiểm tên cột và kiểu dữ liệu lúc build. Nếu `so_tien` vẫn là số nguyên

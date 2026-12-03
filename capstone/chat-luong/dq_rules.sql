@@ -1,4 +1,4 @@
--- dq_rules.sql · CaseCo · quy tắc chất lượng cho CDE · BẢN NHÁP, chưa phê duyệt
+-- dq_rules.sql · CaseCo · quy tắc chất lượng cho CDE
 -- SQLite, chỉ đọc (chỉ SELECT). Mỗi câu trả về đúng MỘT số = số dòng vi phạm.
 -- Phạm vi: toàn bộ tập dữ liệu được nạp vào bảng chuyen_di và thanh_toan.
 -- Không câu nào dùng tham số ngày. Không câu nào cần :ngay_trich (xem ghi chú R04, R12 trong quy-tac-cde.md).

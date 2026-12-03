@@ -11,24 +11,24 @@
 > có cạnh tới `doanh_thu_theo_kenh` và `dac_trung_tai_xe`, có ít nhất một cạnh `FILTER`, `JOIN` và `CONDITIONAL`.
 > Hai dòng đầu là ví dụ đã điền; giữ hoặc sửa, rồi điền tiếp. Xóa các dòng "…" còn thừa.
 
-| Cột đích | Cột nguồn | Loại | Kiểu con | Bước SQL |
-|---|---|---|---|---|
-| stg_chuyen_di.gia_cuoc_vnd | chuyen_di.gia_cuoc_vnd | DIRECT | IDENTITY | 01_stg_chuyen_di.sql |
-| stg_chuyen_di.gia_cuoc_vnd | chuyen_di.trang_thai | INDIRECT | FILTER | 01_stg_chuyen_di.sql |
-| stg_chuyen_di.chuyen_id | chuyen_di.chuyen_id | DIRECT | IDENTITY | 01_stg_chuyen_di.sql |
-| stg_chuyen_di.kenh | chuyen_di.kenh | DIRECT | IDENTITY | 01_stg_chuyen_di.sql |
-| stg_chuyen_di.ket_thuc_luc | chuyen_di.ket_thuc_luc | DIRECT | IDENTITY | 01_stg_chuyen_di.sql |
-| stg_thanh_toan.chuyen_id | thanh_toan.chuyen_id | DIRECT | IDENTITY | 02_stg_thanh_toan.sql |
-| stg_thanh_toan.so_tien | thanh_toan.so_tien | DIRECT | IDENTITY | 02_stg_thanh_toan.sql |
-| stg_thanh_toan.so_tien | thanh_toan.trang_thai | INDIRECT | FILTER | 02_stg_thanh_toan.sql |
-| doanh_thu_theo_kenh.ngay | stg_chuyen_di.ket_thuc_luc | DIRECT | TRANSFORMATION | 03_doanh_thu_theo_kenh.sql |
-| doanh_thu_theo_kenh.kenh | stg_chuyen_di.kenh | DIRECT | IDENTITY | 03_doanh_thu_theo_kenh.sql |
-| doanh_thu_theo_kenh.doanh_thu_vnd | stg_thanh_toan.so_tien | DIRECT | AGGREGATION | 03_doanh_thu_theo_kenh.sql |
-| doanh_thu_theo_kenh.doanh_thu_vnd | stg_chuyen_di.chuyen_id | INDIRECT | JOIN | 03_doanh_thu_theo_kenh.sql |
-| doanh_thu_theo_kenh.doanh_thu_vnd | stg_thanh_toan.chuyen_id | INDIRECT | JOIN | 03_doanh_thu_theo_kenh.sql |
-| dac_trung_tai_xe.ty_le_huy | chuyen_di.trang_thai | INDIRECT | CONDITIONAL | 04_dac_trung_tai_xe.sql |
-| dac_trung_tai_xe.gia_tb_vnd | chuyen_di.gia_cuoc_vnd | DIRECT | AGGREGATION | 04_dac_trung_tai_xe.sql |
-| dac_trung_tai_xe.gia_tb_vnd | chuyen_di.trang_thai | INDIRECT | CONDITIONAL | 04_dac_trung_tai_xe.sql |
+| Cột đích                       | Cột nguồn                | Loại    | Kiểu con      | Bước SQL                 |
+| --------------------------------- | -------------------------- | -------- | -------------- | -------------------------- |
+| stg_chuyen_di.gia_cuoc_vnd        | chuyen_di.gia_cuoc_vnd     | DIRECT   | IDENTITY       | 01_stg_chuyen_di.sql       |
+| stg_chuyen_di.gia_cuoc_vnd        | chuyen_di.trang_thai       | INDIRECT | FILTER         | 01_stg_chuyen_di.sql       |
+| stg_chuyen_di.chuyen_id           | chuyen_di.chuyen_id        | DIRECT   | IDENTITY       | 01_stg_chuyen_di.sql       |
+| stg_chuyen_di.kenh                | chuyen_di.kenh             | DIRECT   | IDENTITY       | 01_stg_chuyen_di.sql       |
+| stg_chuyen_di.ket_thuc_luc        | chuyen_di.ket_thuc_luc     | DIRECT   | IDENTITY       | 01_stg_chuyen_di.sql       |
+| stg_thanh_toan.chuyen_id          | thanh_toan.chuyen_id       | DIRECT   | IDENTITY       | 02_stg_thanh_toan.sql      |
+| stg_thanh_toan.so_tien            | thanh_toan.so_tien         | DIRECT   | IDENTITY       | 02_stg_thanh_toan.sql      |
+| stg_thanh_toan.so_tien            | thanh_toan.trang_thai      | INDIRECT | FILTER         | 02_stg_thanh_toan.sql      |
+| doanh_thu_theo_kenh.ngay          | stg_chuyen_di.ket_thuc_luc | DIRECT   | TRANSFORMATION | 03_doanh_thu_theo_kenh.sql |
+| doanh_thu_theo_kenh.kenh          | stg_chuyen_di.kenh         | DIRECT   | IDENTITY       | 03_doanh_thu_theo_kenh.sql |
+| doanh_thu_theo_kenh.doanh_thu_vnd | stg_thanh_toan.so_tien     | DIRECT   | AGGREGATION    | 03_doanh_thu_theo_kenh.sql |
+| doanh_thu_theo_kenh.doanh_thu_vnd | stg_chuyen_di.chuyen_id    | INDIRECT | JOIN           | 03_doanh_thu_theo_kenh.sql |
+| doanh_thu_theo_kenh.doanh_thu_vnd | stg_thanh_toan.chuyen_id   | INDIRECT | JOIN           | 03_doanh_thu_theo_kenh.sql |
+| dac_trung_tai_xe.ty_le_huy        | chuyen_di.trang_thai       | INDIRECT | CONDITIONAL    | 04_dac_trung_tai_xe.sql    |
+| dac_trung_tai_xe.gia_tb_vnd       | chuyen_di.gia_cuoc_vnd     | DIRECT   | AGGREGATION    | 04_dac_trung_tai_xe.sql    |
+| dac_trung_tai_xe.gia_tb_vnd       | chuyen_di.trang_thai       | INDIRECT | CONDITIONAL    | 04_dac_trung_tai_xe.sql    |
 
 ## Phân tích tác động
 
@@ -36,8 +36,8 @@
 > hoặc ứng dụng thêm giá trị mới cho `trang_thai`). Lần theo bảng lineage ở trên tới các cột cuối cùng.
 
 **Thay đổi:** Dữ liệu thanh toán của HK02 xuất hiện đơn vị nghìn VND thay vì VND.
-**Cột hạ nguồn bị ảnh hưởng:** 	Lần theo thanh_toan.so_tien → stg_thanh_toan.so_tien → doanh_thu_theo_kenh.doanh_thu_vnd.
-**Báo cho:** Xem Owner và Steward của dữ liệu thanh toán trong owners.md, đồng thời xem ai sử dụng dashboard doanh thu.
+**Cột hạ nguồn bị ảnh hưởng:** Lần theo thanh_toan.so_tien → stg_thanh_toan.so_tien → doanh_thu_theo_kenh.doanh_thu_vnd.
+**Báo cho:** Giám đốc tài chính, Chuyên viên Quản trị dữ liệu Tài chính, Đội Kỹ thuật Thanh toán (IT) và Giám đốc Kinh doanh là người sử dụng dashboard doanh thu.
 **Chặn, cảnh báo hay cách ly:** R09 đã quy định cách ly, R10 đã quy định chặn khi trượt. Áp dụng theo điều kiện của từng quy tắc.
 **Vì sao:** Bước SQL 03 cộng trực tiếp số tiền mà không quy đổi đơn vị, có nguy cơ làm sai doanh thu.
 

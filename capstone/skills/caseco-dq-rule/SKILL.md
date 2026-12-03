@@ -34,4 +34,3 @@ Trả lời “Đạt” hoặc “Chưa đạt”, liệt kê mục trượt, v
 - Không mặc định ngưỡng chất lượng là 100% cho mọi quy tắc. Ngưỡng phải phù hợp với rủi ro, nhu cầu nghiệp vụ và chi phí kiểm soát.
 - Không tự phê duyệt hoặc thay đổi ngưỡng chất lượng.
 - Không đánh giá quy tắc là Đạt nếu chưa đáp ứng đầy đủ các tiêu chí trong bảng kiểm.
--

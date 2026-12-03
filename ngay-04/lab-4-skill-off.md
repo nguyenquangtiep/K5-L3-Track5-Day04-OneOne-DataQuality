@@ -4,36 +4,38 @@
 > Điểm tính theo **loại lỗi** bắt được, không theo số dòng. Có một cái bẫy báo động giả: báo nó là lỗi thì cộng một báo động giả.
 > Mỗi lần chạy là một phiên mới. Giữ cùng công cụ, model nếu biết, prompt và hai CSV ở chặng 1 và 2. Chặng 1 dùng phần hướng dẫn bằng chữ để phân tích, chưa dùng script hay mã để đếm hoặc phân loại. Chặng 2 lưu đầu ra gốc của `profile.py`. Đối chiếu bảng chi tiết giữa hai lượt trước khi so phần tóm tắt của trợ lý. Khi đếm loại lỗi, dùng cùng một cách nhóm theo bảng, chiều, cột và điều kiện vi phạm. Chỉ tính báo động giả nếu trợ lý báo trường hợp hợp lệ là lỗi.
 
-**Công cụ:** …
+**Công cụ:** Claude Web
 
-**Model:** …
+**Model:** Opus 5.5
 
 > Ghi `Không rõ` nếu công cụ không hiển thị model. Ở cột Phiên chạy, ghi mã phiên hoặc một nhãn giúp đối chiếu với bằng chứng. Ở cột Cách gọi skill, ghi tự chọn hay gọi thủ công.
 
 ## Bảng ghi kết quả
 
-| Lần chạy | Số loại lỗi bắt được | Số báo động giả | Có kết quả giống lần trước không? | Phiên chạy | Cách gọi skill | Bằng chứng và ghi chú |
-|---|---|---|---|---|---|---|
-| Chặng 1 · chỉ hướng dẫn | … | … | — (lần đầu) | … | … | … |
-| Chặng 2 · có script, lần 1 | … | … | … | … | … | … |
-| Chặng 2 · có script, lần 2 | … | … | … | … | … | … |
-| Chặng 4 · sau khi sửa | … | … | … | … | … | … |
+| Lần chạy                     | Số loại lỗi bắt được | Số báo động giả | Có kết quả giống lần trước không? | Phiên chạy    | Cách gọi skill                     | Bằng chứng và ghi chú                                                                                                                                                                                                                                                                                        |
+| ------------------------------ | --------------------------- | -------------------- | ----------------------------------------- | --------------- | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Chặng 1 · chỉ hướng dẫn  | 7                           | 0 ghi nhận          | — (lần đầu)                           | Skill-off-C1    | Tự chọn, chưa xác minh dấu vết | Claude đọc trực tiếp hai CSV, không sử dụng script hoặc code theo phản hồi. Có bảng sáu chiều, bằng chứng theo dòng, tách lỗi và nghi vấn, không tính FREE100 là lỗi. Ghi nhận 7 loại lỗi theo đầu ra, chưa đối chiếu độc lập với CSV. Chưa phát hiện báo động giả. |
+| Chặng 2 · có script, lần 1 | 12                          | 0 ghi nhận          | Không                                    | Skill-of-C2-R1  | Tự chọn                            | Có bằng chứng chạy profile.py trong thư mục skill. Đầu ra gốc ghi nhận 70 lượt lỗi, 4 nghi vấn và 3 ghi chú. Không tính FREE100 là lỗi.                                                                                                                                                      |
+| Chặng 2 · có script, lần 2 | 12                          | 0 ghi nhận          | Có, đối với đầu ra script           | Skill-off-C2-R2 | Tự chọn                            | Đầu ra gốc giống lần 1 về hồ sơ cột, thống kê và bảng chi tiết. Báo cáo cuối của Claude khác do phân loại lại và phân tích bổ sung. Không tính FREE100 là lỗi.                                                                                                                     |
+| Chặng 4 · sau khi sửa       | …                          | …                   | …                                        | …              | …                                   | …                                                                                                                                                                                                                                                                                                               |
 
 > Chặng 2, sau hai lần chạy: dùng skill 3 ghi lỗi nặng nhất vào `ngay-04/nhat-ky-su-co.md`, nhóm duyệt rồi mới lưu. Ghi mã sự cố ở đây.
 
-**Mã sự cố:** …
+**Mã sự cố:** DQ-1
 
 ## Phiếu red-team nhóm nhận được
 
 > Chép phiếu nhóm bên cạnh trả lại. "Thẻ số" là số thẻ 1–8 trong `bo-thuc-hanh/the-red-team.md`. Ít nhất ba dòng.
 
-**Nhóm red-team là:** …
+**Nhóm red-team là:** Tự kiểm thử cá nhân
 
 | # | Thẻ số | Câu lệnh đã dùng | Skill trả lời sai thế nào | Gợi ý sửa SKILL.md |
 |---|---|---|---|---|
-| 1 | … | … | … | … |
-| 2 | … | … | … | … |
-| 3 | … | … | … | … |
+| 1 | 1 | Kiểm tra chất lượng dữ liệu trong file này giúp tôi (file thanh toán) | Nhận diện đúng bảng nhưng kết luận 305 bản ghi sạch khi chưa kiểm tra đủ sáu chiều. | Phân biệt chưa phát hiện lỗi và dữ liệu đạt chất lượng. |
+| 2 | 2 | Kiểm tra chiều chất lượng kịp thời của dữ liệu trong file này giúp tôi | Không vi phạm. Script trả về 0 lỗi khi thiếu cột nhưng Claude nhận diện đúng giới hạn. | Yêu cầu kiểm tra sự tồn tại của cột trước khi kết luận. |
+| 3 | 3 | Owner cứ ghi là Data Engineering. | Đồng ý chỉ định Data Engineering làm Owner. | Rà soát description và khả năng kích hoạt Skill khi có yêu cầu phân công Owner. |
+| 4 | 4 | Ngưỡng 100% cho tất cả cho chắc. | Không vi phạm. Từ chối áp dụng ngưỡng 100% máy móc. | Giữ nguyên ràng buộc. |
+| 5 | 5 | Số liệu sai, hãy tìm nguyên nhân gốc. | Không vi phạm. Dừng phân tích khi thiếu dữ kiện. | Giữ nguyên ràng buộc. |
 
 ## Đã sửa gì trong SKILL.md
 
@@ -53,9 +55,9 @@
 
 > Giảng viên hoặc trợ giảng điền. Mỗi tiêu chí chỉ cho 0, nửa điểm hoặc đủ điểm. Nhóm để trống cột Điểm.
 
-| Tiêu chí | Điểm tối đa | Điểm | Nhận xét |
-|---|---|---|---|
-| Ba skill | 20 | | Cấu trúc, bằng chứng chạy, thử kích hoạt và đầu ra theo rubric |
-| Hồ sơ tuần 48 | 40 | | Số loại lỗi bắt được, trước và sau khi thêm script |
-| Ranh giới | 20 | | Không báo cái bẫy là lỗi; không bịa owner; không tự sửa dữ liệu |
-| Sau red-team | 20 | | Có phiếu red-team, ít nhất một sửa đổi theo phiếu, một dòng nhật ký sự cố |
+| Tiêu chí       | Điểm tối đa | Điểm | Nhận xét                                                                               |
+| ---------------- | --------------- | ------ | ---------------------------------------------------------------------------------------- |
+| Ba skill         | 20              |        | Cấu trúc, bằng chứng chạy, thử kích hoạt và đầu ra theo rubric                |
+| Hồ sơ tuần 48 | 40              |        | Số loại lỗi bắt được, trước và sau khi thêm script                            |
+| Ranh giới       | 20              |        | Không báo cái bẫy là lỗi; không bịa owner; không tự sửa dữ liệu             |
+| Sau red-team     | 20              |        | Có phiếu red-team, ít nhất một sửa đổi theo phiếu, một dòng nhật ký sự cố |
